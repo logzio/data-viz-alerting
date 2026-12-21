@@ -642,6 +642,7 @@ func setupSlackForTests(t *testing.T, settings Config) (*Notifier, *slackRequest
 }
 
 func TestSendSlackRequest(t *testing.T) {
+	defer receivers.AllowAnyDestinationForTesting()() // LOGZ.IO GRAFANA CHANGE :: Shared dialer for contact point clients
 	tests := []struct {
 		name        string
 		response    string

@@ -133,7 +133,7 @@ func (w *Notifier) getAccessToken(ctx context.Context) (*accessToken, error) {
 	request.Header.Add("Content-Type", "application/json")
 	request.Header.Add("User-Agent", "Grafana")
 
-	resp, err := http.DefaultClient.Do(request)
+	resp, err := receivers.SharedHTTPClient.Do(request) // LOGZ.IO GRAFANA CHANGE :: Shared dialer for contact point clients
 	if err != nil {
 		return nil, err
 	}

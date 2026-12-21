@@ -8,7 +8,6 @@ import (
 	"github.com/grafana/alerting/models"       // LOGZ.IO GRAFANA CHANGE :: DEV-43657 - Set logzio APP URLs for the URLs inside alert notifications
 	"github.com/prometheus/alertmanager/types" // LOGZ.IO GRAFANA CHANGE :: DEV-43657 - Set logzio APP URLs for the URLs inside alert notifications
 	"io"
-	"net"
 	"net/http"
 	"net/url"
 	"path"
@@ -68,10 +67,8 @@ var SendHTTPRequest = func(ctx context.Context, url *url.URL, cfg HTTPCfg, logge
 		TLSClientConfig: &tls.Config{
 			Renegotiation: tls.RenegotiateFreelyAsClient,
 		},
-		Proxy: http.ProxyFromEnvironment,
-		DialContext: (&net.Dialer{
-			Timeout: 30 * time.Second,
-		}).DialContext,
+		Proxy:               http.ProxyFromEnvironment,
+		DialContext:         SharedDialContext(30 * time.Second), // LOGZ.IO GRAFANA CHANGE :: Shared dialer for contact point clients
 		TLSHandshakeTimeout: 5 * time.Second,
 	}
 	netClient := &http.Client{
