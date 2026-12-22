@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"io"
 	"mime/multipart"
-	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -47,10 +46,8 @@ var (
 			TLSClientConfig: &tls.Config{
 				Renegotiation: tls.RenegotiateFreelyAsClient,
 			},
-			Proxy: http.ProxyFromEnvironment,
-			DialContext: (&net.Dialer{
-				Timeout: 30 * time.Second,
-			}).DialContext,
+			Proxy:               http.ProxyFromEnvironment,
+			DialContext:         receivers.SharedDialContext(30 * time.Second), // LOGZ.IO GRAFANA CHANGE :: Shared dialer for contact point clients
 			TLSHandshakeTimeout: 5 * time.Second,
 		},
 	}

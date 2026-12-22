@@ -426,6 +426,7 @@ func TestNotify_ApiApp(t *testing.T) {
 }
 
 func TestGetAccessToken(t *testing.T) {
+	defer receivers.AllowAnyDestinationForTesting()() // LOGZ.IO GRAFANA CHANGE :: Shared dialer for contact point clients
 	type fields struct {
 		tok         *accessToken
 		tokExpireAt time.Time
