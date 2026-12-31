@@ -24,6 +24,11 @@ var ErrDestinationNotAllowed = errors.New("destination is not allowed")
 var extraDisallowedPrefixes = []netip.Prefix{
 	netip.MustParsePrefix("100.64.0.0/10"),
 	netip.MustParsePrefix("172.33.0.0/16"),
+	// APPZ-4235: more ranges the netip predicates count as public.
+	netip.MustParsePrefix("64:ff9b::/96"),  // NAT64: an IPv6 address carrying an IPv4 one, which can hide an internal address
+	netip.MustParsePrefix("2002::/16"),     // 6to4: the same
+	netip.MustParsePrefix("240.0.0.0/4"),   // reserved, not used on the public internet
+	netip.MustParsePrefix("198.18.0.0/15"), // network benchmarking, not public
 }
 
 // anyDestinationAllowed is only switched on by tests that talk to a local server.
